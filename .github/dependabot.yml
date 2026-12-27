@@ -4,6 +4,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      aspire:
+        patterns:
+          - "Aspire.*"
+      microsoft:
+        patterns:
+          - "Microsoft.AspNetCore.*"
+          - "Microsoft.Extensions.*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
