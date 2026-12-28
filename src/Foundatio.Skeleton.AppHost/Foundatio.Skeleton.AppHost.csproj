@@ -8,6 +8,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.Redis" Version="13.6.5" />
+    <!-- Aspire pulls in a vulnerable 18.1.0 (GHSA-r5w3-c3gf-w53h); remove once Aspire references 18.1.2 or later -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foundatio.Skeleton.Web\Foundatio.Skeleton.Web.csproj" />
