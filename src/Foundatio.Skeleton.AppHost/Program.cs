@@ -13,7 +13,7 @@ var mail = builder.AddContainer("Mail", "axllent/mailpit")
     .WithUrlForEndpoint("http", u => u.DisplayText = "Mail")
     .WithEndpoint(targetPort: 1025, name: "smtp");
 
-builder.AddProject<Projects.Foundatio_Skeleton_Web>("Api")
+builder.AddDotnetProject("Api", "../Foundatio.Skeleton.Web/Foundatio.Skeleton.Web.csproj")
     .WithReference(cache)
     .WithEnvironment("ConnectionStrings__Email", mail.GetEndpoint("smtp").Property(EndpointProperty.Url))
     .WaitFor(cache)
@@ -21,7 +21,7 @@ builder.AddProject<Projects.Foundatio_Skeleton_Web>("Api")
     .WithHttpHealthCheck("/health")
     .WithExternalHttpEndpoints();
 
-builder.AddProject<Projects.Foundatio_Skeleton_Jobs>("Jobs")
+builder.AddDotnetProject("Jobs", "../Foundatio.Skeleton.Jobs/Foundatio.Skeleton.Jobs.csproj")
     .WithReference(cache)
     .WaitFor(cache);
 
